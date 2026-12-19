@@ -1,0 +1,43 @@
+# Societal Impacts – Interactive Revision App
+
+An interactive revision app for **Chapter 6: Societal Impacts** of **Informatics Practices, Class XII (CBSE)**. It covers sections 6.1 to 6.11.
+
+## What's inside
+
+1. **Starter**: a reflection prompt and 8 real-life situations to classify
+2. **Concept revisit**: a clickable chapter mind map and short concept cards with diagrams:
+   - Digital footprints
+   - Net and communication etiquette
+   - Data protection
+   - IPR
+   - Plagiarism
+   - Licensing and copyright
+   - Cybercrime
+   - IT Act 2000
+   - E-waste
+   - Health concerns
+3. **Revision questions**:
+   - 20 MCQs
+   - 10 assertion–reason questions
+   - 4 case studies (4 questions each)
+   - 15 one-word questions
+   - 6 critical thinking prompts with model points
+
+Every answer gets instant feedback and an explanation, and a running score shows in the header. Progress is saved in the student's own browser.
+
+## How to run
+
+It is a single self-contained `index.html` file, so it needs no build step and no installs. Open it in any browser.
+
+## Publish with GitHub Pages
+
+1. Create a new repository on GitHub, for example `societal-impacts`.
+2. Upload `index.html` and `README.md` to the main branch.
+3. Go to **Settings → Pages**.
+4. Under **Build and deployment**, set Source to **Deploy from a branch**, then choose branch `main` and folder `/ (root)`. Click **Save**.
+5. After a minute or two, the app is live at
+   `https://<your-username>.github.io/societal-impacts/`
+
+## Credits
+
+Prepared for Class XII Informatics Practices students as a revision tool.

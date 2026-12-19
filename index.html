@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Societal Impacts – IP Class 12</title>
+<meta name="claude:search" content="An interactive revision app for the Societal Impacts chapter of Class 12 Informatics Practices (CBSE). Students start with a warm-up scenario game, revisit each concept through compact cards with diagrams and a chapter mind map, then practise MCQs, assertion-reason, case studies, one-word and critical thinking questions with instant feedback and a running score. Works like a digital study guide or quiz workbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f8,#070f26);--panel:light-dark(#fff,#0f1d42);--ink:light-dark(#0b1f4b,#e8ecf7);--mut:light-dark(#4a5778,#a9b4d0);--line:light-dark(#d5dbea,#243463);--band:#0b1f4b;--acc:#e0115f;--accs:light-dark(#fde6ee,#3a0f24);--ok:light-dark(#0a7d4f,#4fd39a);--oks:light-dark(#e3f6ed,#0c3326);--bad:light-dark(#b3261e,#ff8a80);--bads:light-dark(#fdeceb,#3a1414);--soft:light-dark(#e6ebf7,#16264f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:26px 0 0}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+header h1{font-size:clamp(34px,6vw,52px);font-weight:800;letter-spacing:-.01em}
+header p{margin:6px 0 0;color:#c7d0ea;font-size:16px}
+.score{background:#ffffff14;border:1px solid #ffffff30;border-radius:14px;padding:10px 16px;text-align:right}
+.score b{font:800 28px "Red Hat Display",sans-serif;color:#fff}
+.score span{display:block;font-size:13px;color:#c7d0ea}
+.bar{height:6px;background:#ffffff22;border-radius:9px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);width:0}
+nav{display:flex;gap:6px;margin-top:22px;overflow-x:auto}
+nav button{flex:none;background:none;border:0;color:#c7d0ea;padding:14px 18px;min-height:48px;border-radius:12px 12px 0 0;font-weight:700;font-size:16px}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+nav button small{display:block;font-weight:500;font-size:12px;opacity:.8}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Societal Impacts</h1>
+        <p>Informatics Practices · Class XII (CBSE) · Chapter 6, sections 6.1–6.11</p>
+      </div>
+      <div class="score" aria-live="polite"><span>Practice score</span><b id="sc">0 / 0</b><div class="bar"><i id="scb"></i></div></div>
+    </div>
+    <nav role="tablist" id="tabs">
+      <button role="tab" data-tab="starter" aria-selected="true">1 · Starter<small>Warm up</small></button>
+      <button role="tab" data-tab="concepts" aria-selected="false">2 · Concept revisit<small>Mind map + diagrams</small></button>
+      <button role="tab" data-tab="questions" aria-selected="false">3 · Revision questions<small>5 question types</small></button>
+    </nav>
+  </div>
+</header>
+
+<style>
+main{padding:26px 0 60px}
+section.view{display:none}section.view.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.lead{font-size:18px;color:var(--mut);max-width:70ch;margin:0 0 20px}
+h2{font-size:clamp(26px,4vw,36px);margin-bottom:8px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.chip{display:inline-block;background:var(--soft);border-radius:99px;padding:3px 11px;font-size:13px;font-weight:700}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{text-align:left;background:var(--soft);border:2px solid transparent;border-radius:12px;padding:11px 14px;min-height:46px}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--oks);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.no{background:var(--bads);border-color:var(--bad);color:var(--bad)}
+.fb{margin-top:10px;font-size:15px;padding:10px 12px;border-radius:10px;background:var(--soft)}
+.fb b.y{color:var(--ok)}.fb b.n{color:var(--bad)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:700}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+</style>
+<main class="wrap">
+
+<!-- STARTER -->
+<style>
+.hook{display:grid;gap:16px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);margin-bottom:22px}
+@media(max-width:760px){.hook{grid-template-columns:minmax(0,1fr)}}
+.hook .big{background:var(--band);color:#fff;border-radius:18px;padding:24px;border:0}
+.hook .big h3{font-size:26px;margin-bottom:10px}
+.hook .big p{color:#d6ddf2;margin:0 0 10px}
+.hook .big ol{margin:0;padding-left:20px;color:#fff}
+.sc-q{font-weight:600}
+</style>
+<section class="view on" id="v-starter">
+  <h2>Starter: what happened here?</h2>
+  <p class="lead">Your digital life has effects on you and on other people. Read each situation and pick the concept it shows. You will meet every one of these terms again in the concept revisit.</p>
+  <div class="hook">
+    <div class="card big">
+      <h3>Think for 60 seconds</h3>
+      <p>Before you start, picture yesterday from morning to night and list in your head:</p>
+      <ol>
+        <li>Each app or website that recorded something about you</li>
+        <li>One thing you shared that you might not want a future college to see</li>
+        <li>One device at home that is old and no longer used</li>
+      </ol>
+      <p style="margin-top:12px">Each of these is part of the chapter: digital footprints, privacy and e-waste.</p>
+    </div>
+    <div class="card">
+      <h3 style="font-size:20px;margin-bottom:8px">Warm-up progress</h3>
+      <p id="stp" style="margin:0 0 10px;color:var(--mut)">0 of 8 answered</p>
+      <div class="bar" style="background:var(--soft);height:10px"><i id="stb"></i></div>
+      <p style="margin:14px 0 0;color:var(--mut);font-size:15px">Warm-up answers don't count in the practice score. Use them to see which ideas you already know.</p>
+    </div>
+  </div>
+  <div class="grid" id="starter"></div>
+</section>
+
+<!-- CONCEPTS -->
+<style>
+.mm{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px;margin:6px 0 24px}
+.mm svg{display:block;width:100%;min-width:620px;height:auto}
+.mm text{font-family:"Red Hat Text",sans-serif}
+.mm g.n{cursor:pointer}.mm g.n:hover rect,.mm g.n:focus rect{stroke:var(--acc);stroke-width:3}
+.jump{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+.jump a{flex:none;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:700;min-height:40px}
+.concept{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px;scroll-margin-top:16px}
+.concept h3{font-size:24px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.concept h3 .no{color:var(--acc);font-size:18px}
+.concept .gist{font-size:17px;margin:8px 0 14px;max-width:75ch}
+.two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.concept ul{margin:0;padding-left:20px}.concept li{margin:4px 0}
+.dia{background:var(--soft);border-radius:14px;padding:14px}
+.dia h4{font-size:15px;margin-bottom:10px;color:var(--mut)}
+.tree{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.box{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.box b{display:block;font-family:"Red Hat Display",sans-serif;font-size:16px;margin-bottom:3px}
+.box.hot{border-color:var(--acc)}
+.root{text-align:center;margin:0 auto 10px;background:var(--band);color:#fff;border-radius:12px;padding:8px 14px;font-weight:700;width:max-content;max-width:100%}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.flow .box{flex:1 1 120px;text-align:center}
+.flow .ar{color:var(--acc);font-weight:800;font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.key{border-left:4px solid var(--acc);background:var(--accs);padding:10px 14px;border-radius:0 10px 10px 0;margin-top:14px;font-size:15px}
+.tl{display:grid;gap:0}
+.tl div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;padding:8px 0;border-left:3px solid var(--acc);padding-left:14px;position:relative}
+.tl div::before{content:"";position:absolute;left:-8px;top:13px;width:13px;height:13px;border-radius:50%;background:var(--acc)}
+.tl b{font-family:"Red Hat Display";font-size:18px}
+</style>
+<section class="view" id="v-concepts">
+  <h2>Concept revisit</h2>
+  <p class="lead">The whole chapter on one map. Tap a branch to jump to its card. Each card has the key idea, a diagram and the points that come up most often in board exams.</p>
+  <div class="mm scroll"><svg id="mm" viewBox="0 0 900 520" role="img" aria-label="Mind map of the Societal Impacts chapter"></svg></div>
+  <div class="jump scroll" id="jump"></div>
+  <div id="cards">
+
+  <article class="concept" id="c1">
+    <h3><span class="no">6.1</span> Introduction</h3>
+    <p class="gist">Technology such as the internet, smartphones and social media has changed how we learn, work, shop and talk to each other. These changes bring <b>benefits</b> (e-learning, e-banking, quick communication) and <b>problems</b> (privacy loss, cybercrime, e-waste, health issues). A responsible <b>digital citizen</b> uses technology safely, legally and ethically.</p>
+    <div class="flow">
+      <div class="box"><b>Technology</b>internet, devices, apps</div><span class="ar">→</span>
+      <div class="box" style="border-color:var(--ok)"><b>Positive impact</b>access, speed, convenience</div>
+      <div class="box hot"><b>Negative impact</b>crime, privacy, waste, health</div><span class="ar">→</span>
+      <div class="box"><b>Digital citizen</b>safe · legal · ethical</div>
+    </div>
+  </article>
+
+  <article class="concept" id="c2">
+    <h3><span class="no">6.2</span> Digital footprints</h3>
+    <p class="gist">A <b>digital footprint</b> is the trail of data you leave behind when you use the internet. It can be used to track your activity, show you targeted ads, or judge you later, for example by a college or an employer. It is very hard to delete completely.</p>
+    <div class="dia">
+      <div class="root">Digital footprint</div>
+      <div class="tree">
+        <div class="box hot"><b>Active</b>Data you share <i>on purpose</i>: posts, emails, comments, form entries, photos you upload</div>
+        <div class="box"><b>Passive</b>Data collected <i>without you knowing</i>: cookies, IP address, location, browsing history, app usage</div>
+      </div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div><b>Stored on</b><ul><li>The browser and device (history, cookies, cache)</li><li>Web servers of the sites you visit</li></ul></div>
+      <div><b>Manage it by</b><ul><li>Thinking before you post</li><li>Checking privacy settings</li><li>Clearing history and cookies regularly</li><li>Not sharing personal details publicly</li></ul></div>
+    </div>
+  </article>
+
+  <article class="concept" id="c3">
+    <h3><span class="no">6.3</span> Net and communication etiquette</h3>
+    <p class="gist"><b>Netiquette</b> is good manners online. A good digital citizen follows three kinds of etiquette.</p>
+    <div class="dia">
+      <div class="root">Digital etiquette</div>
+      <div class="tree">
+        <div class="box"><b>Net etiquette</b>Be <b style="display:inline;font-size:inherit">ethical</b>: no copyright violation, share expertise<br>Be <b style="display:inline;font-size:inherit">respectful</b>: respect privacy and diversity<br>Be <b style="display:inline;font-size:inherit">responsible</b>: avoid cyberbullying, don't feed the trolls</div>
+        <div class="box"><b>Communication etiquette</b>Be precise: respect time and data limits, keep attachments small<br>Be polite in emails and chats<br>Be credible: think before commenting; no ALL CAPS (it reads as shouting)</div>
+        <div class="box"><b>Social media etiquette</b>Be secure: strong passwords, know who you befriend, beware of fake profiles<br>Be careful what you upload: it stays online<br>Be reliable: check facts before sharing</div>
+      </div>
+    </div>
+    <div class="key"><b>Exam point:</b> A <b>troll</b> posts provocative comments to upset others. The best response is to ignore them: don't feed the trolls.</div>
+  </article>
+
+  <article class="concept" id="c4">
+    <h3><span class="no">6.4</span> Data protection</h3>
+    <p class="gist">Data protection means keeping personal and sensitive data (bank details, health records, passwords, biometrics) safe from unauthorised access, change or misuse. Each country has its own data protection laws. In India, data misuse is dealt with under the IT Act.</p>
+    <div class="dia">
+      <h4>How data is protected while it travels</h4>
+      <div class="flow">
+        <div class="box"><b>Your data</b>"Pass@123"</div><span class="ar">→</span>
+        <div class="box hot"><b>Encryption</b>turned into unreadable code</div><span class="ar">→</span>
+        <div class="box"><b>Over the internet</b>"x9#Lq!2v"</div><span class="ar">→</span>
+        <div class="box"><b>Decryption</b>only the receiver with the key can read it</div>
+      </div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div><b>Good habits</b><ul><li>Use strong, unique passwords</li><li>Use only HTTPS (padlock) sites for payments</li><li>Don't share OTPs or PINs</li><li>Log out on shared computers</li></ul></div>
+      <div><b>Remember</b><ul><li><b>Privacy</b>: your right to control who sees your data</li><li><b>Sensitive data</b> needs the most protection</li><li>Copyright and licences protect the use of <i>works</i>; data protection laws protect <i>personal data</i></li></ul></div>
+    </div>
+  </article>
+
+  <article class="concept" id="c5">
+    <h3><span class="no">6.5</span> Intellectual Property Rights (IPR)</h3>
+    <p class="gist"><b>Intellectual property</b> is a creation of the mind: an invention, a piece of writing, music, software, a design or a logo. <b>IPR</b> are the legal rights that give the creator control over its use and a fair reward for it.</p>
+    <div class="dia">
+      <div class="root">IPR</div>
+      <div class="tree">
+        <div class="box"><b>Copyright ©</b>Protects the <i>expression</i> of an idea (books, music, code, films), not the idea itself. It applies automatically once the work exists. In India it lasts for the author's lifetime + 60 years.</div>
+        <div class="box hot"><b>Patent</b>Protects an <i>invention</i>, which must be new, useful and inventive. It has to be applied for and granted, and lasts 20 years. Others may not make, use or sell the invention without permission.</div>
+        <div class="box"><b>Trademark ™ / ®</b>Protects a <i>brand identity</i>: a word, logo, symbol or slogan that sets a product apart. It must be registered, lasts 10 years and can be renewed.</div>
+      </div>
+    </div>
+    <div class="key"><b>Violations of IPR:</b> plagiarism, copyright infringement and trademark infringement.</div>
+  </article>
+
+  <article class="concept" id="c6">
+    <h3><span class="no">6.6</span> Plagiarism (violation of IPR)</h3>
+    <p class="gist"><b>Plagiarism</b> means presenting someone else's work, ideas or words as your own without giving credit. It is ethically wrong, and when it involves commercial use it can also be a legal offence.</p>
+    <div class="two">
+      <div class="dia"><h4>Common forms</h4><ul><li>Copy-pasting text or code without citing it</li><li>Paraphrasing without credit</li><li>Using someone's images, music or videos as your own</li><li>Submitting another person's assignment, including AI-written text presented as your own work</li></ul></div>
+      <div class="dia"><h4>Avoid it in 3 steps</h4>
+        <div class="flow" style="flex-direction:column;align-items:stretch">
+          <div class="box"><b>1. Understand</b>Write the idea in your own words</div>
+          <div class="box"><b>2. Cite</b>Give the author, title, link and date</div>
+          <div class="box hot"><b>3. Quote</b>Put exact words in quotation marks</div>
+        </div></div>
+    </div>
+  </article>
+
+  <article class="concept" id="c7">
+    <h3><span class="no">6.7</span> Licensing and copyright</h3>
+    <p class="gist">A <b>licence</b> is a legal document in which the copyright owner sets out how others may use the work. Licences range from fully restrictive to completely open.</p>
+    <div class="dia">
+      <h4>Licence spectrum</h4>
+      <div class="flow">
+        <div class="box"><b>Proprietary</b>Source code is closed and the software must be bought. Example: MS Windows</div><span class="ar">→</span>
+        <div class="box"><b>Freeware</b>Free to use, but the source code is closed</div><span class="ar">→</span>
+        <div class="box hot"><b>FOSS</b>Free and Open Source Software: free to use, study, modify and share. Examples: Linux, LibreOffice, Python</div><span class="ar">→</span>
+        <div class="box"><b>Public domain</b>No copyright at all, so anyone may use it</div>
+      </div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div class="dia"><h4>Popular open licences</h4>
+        <div class="tree" style="grid-template-columns:minmax(0,1fr)">
+          <div class="box"><b>GPL (General Public Licence)</b>From the Free Software Foundation. It is <i>copyleft</i>: any modified version must also be released under the GPL.</div>
+          <div class="box"><b>Apache Licence</b>From the Apache Software Foundation. It is permissive: modified versions can be distributed under different terms, but the original copyright notice and licence must be kept.</div>
+          <div class="box"><b>Creative Commons (CC)</b>Used for content such as images, text and music rather than software. It mixes four conditions:<br><b style="display:inline;font-size:inherit">BY</b> give credit · <b style="display:inline;font-size:inherit">SA</b> share alike · <b style="display:inline;font-size:inherit">NC</b> non-commercial only · <b style="display:inline;font-size:inherit">ND</b> no changes allowed</div>
+        </div></div>
+      <div class="dia"><h4>6.7.1 Licensing vs copyright</h4>
+        <div class="scroll"><table>
+          <tr><th>Copyright</th><th>Licensing</th></tr>
+          <tr><td>A legal right of the creator</td><td>Permission granted by the owner</td></tr>
+          <tr><td>Automatic once the work is created</td><td>Must be given in writing</td></tr>
+          <tr><td>Stops others from copying or using the work</td><td>Allows others to use the work under set terms</td></tr>
+          <tr><td>The owner keeps exclusive rights</td><td>Rights are shared with the licensee</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="concept" id="c8">
+    <h3><span class="no">6.8</span> Cybercrime</h3>
+    <p class="gist"><b>Cybercrime</b> is any criminal activity in which a computer or network is used as the <b>tool</b> or the <b>target</b>.</p>
+    <div class="dia">
+      <div class="root">Cybercrime</div>
+      <div class="tree">
+        <div class="box hot"><b>6.8.1 Phishing</b>Fake emails, SMS or websites that look genuine and trick you into giving away passwords, card numbers or OTPs. Its phone version is called <i>vishing</i>.</div>
+        <div class="box"><b>6.8.2 Hacking</b>Gaining unauthorised access to a computer or network.<br><b style="display:inline;font-size:inherit">White hat</b> (ethical): works with permission to find weaknesses<br><b style="display:inline;font-size:inherit">Black hat</b> (unethical): breaks in to steal or cause damage</div>
+        <div class="box"><b>6.8.3 Cyberbullying</b>Using the internet to insult, threaten, embarrass or harass someone again and again, through posts, messages, fake profiles or leaked photos.</div>
+        <div class="box"><b>Other crimes</b>Identity theft · ransomware (locks your data and demands payment) · cyber stalking · spam · online fraud · software piracy</div>
+      </div>
+    </div>
+    <div class="dia" style="margin-top:14px"><h4>How a phishing attack works</h4>
+      <div class="flow">
+        <div class="box"><b>Bait</b>"Your account will be blocked!"</div><span class="ar">→</span>
+        <div class="box"><b>Fake link</b>A look-alike website</div><span class="ar">→</span>
+        <div class="box"><b>You enter</b>username, password, OTP</div><span class="ar">→</span>
+        <div class="box hot"><b>Stolen</b>The account is misused</div>
+      </div></div>
+    <div class="key"><b>If you are a victim:</b> don't reply to the attacker, keep screenshots as evidence, tell a trusted adult, and report it to the cyber crime cell or the national cyber crime portal.</div>
+  </article>
+
+  <article class="concept" id="c9">
+    <h3><span class="no">6.9</span> Cyber law and IT Act, 2000</h3>
+    <p class="gist"><b>Cyber law</b> covers the legal issues of the internet and computers. In India, the main cyber law is the <b>Information Technology Act, 2000</b>. It gives legal recognition to electronic records and <b>digital signatures</b>, supports e-commerce and e-governance, and lists penalties for cybercrimes.</p>
+    <div class="two">
+      <div class="dia"><h4>Timeline</h4>
+        <div class="tl">
+          <div><b>2000</b><span>IT Act passed. It recognises e-documents and digital signatures, and sets up the Cyber Appellate Tribunal for disputes.</span></div>
+          <div><b>2008</b><span>6.9.1 IT (Amendment) Act. It added offences such as identity theft, cyber terrorism and violation of privacy.</span></div>
+          <div><b>2015</b><span>The Supreme Court struck down Section 66A (on offensive messages) for violating free speech.</span></div>
+        </div></div>
+      <div class="dia"><h4>Sections often asked</h4>
+        <div class="scroll"><table>
+          <tr><th>Section</th><th>Deals with</th></tr>
+          <tr><td>43</td><td>Damage to a computer system without permission</td></tr>
+          <tr><td>65</td><td>Tampering with computer source code</td></tr>
+          <tr><td>66</td><td>Computer-related offences such as hacking</td></tr>
+          <tr><td>66C</td><td>Identity theft (misusing passwords or e-signatures)</td></tr>
+          <tr><td>66D</td><td>Cheating by impersonation using a computer</td></tr>
+          <tr><td>66E</td><td>Violation of privacy</td></tr>
+          <tr><td>67</td><td>Publishing obscene material online</td></tr>
+        </table></div></div>
+    </div>
+  </article>
+
+  <article class="concept" id="c10">
+    <h3><span class="no">6.10</span> E-waste management</h3>
+    <p class="gist"><b>E-waste</b> means discarded electronic devices such as computers, phones, batteries, TVs and printers. It contains toxic substances like <b>lead, mercury, cadmium and beryllium</b>, which harm soil, water, air and human health if dumped or burnt.</p>
+    <div class="two">
+      <div class="dia"><h4>The 3 Rs cycle</h4>
+        <svg viewBox="0 0 300 220" style="width:100%;max-width:340px;display:block;margin:auto" role="img" aria-label="Reduce, reuse, recycle cycle">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0115f"/></marker></defs>
+          <path d="M150 38 A85 85 0 0 1 228 150" fill="none" stroke="#e0115f" stroke-width="3" marker-end="url(#ah)"/>
+          <path d="M210 175 A85 85 0 0 1 90 175" fill="none" stroke="#e0115f" stroke-width="3" marker-end="url(#ah)"/>
+          <path d="M72 150 A85 85 0 0 1 135 38" fill="none" stroke="#e0115f" stroke-width="3" marker-end="url(#ah)"/>
+          <g font-family="Red Hat Display" font-weight="700" font-size="16" text-anchor="middle" fill="currentColor">
+            <rect x="105" y="8" width="90" height="34" rx="10" fill="#0b1f4b"/><text x="150" y="30" fill="#fff">Reduce</text>
+            <rect x="205" y="150" width="90" height="34" rx="10" fill="#0b1f4b"/><text x="250" y="172" fill="#fff">Reuse</text>
+            <rect x="5" y="150" width="90" height="34" rx="10" fill="#0b1f4b"/><text x="50" y="172" fill="#fff">Recycle</text>
+            <text x="150" y="118" font-size="14" font-weight="500">e-waste</text>
+          </g>
+        </svg>
+        <ul style="margin-top:8px"><li><b>Reduce</b>: buy only what you need, and repair instead of replacing</li><li><b>Reuse</b>: donate, resell or refurbish working devices</li><li><b>Recycle</b>: give devices to authorised e-waste recyclers to recover metals safely</li></ul></div>
+      <div class="dia"><h4>Impact of improper disposal</h4>
+        <div class="tree" style="grid-template-columns:minmax(0,1fr)">
+          <div class="box"><b>Soil and water</b>Toxic metals leach from landfills into groundwater</div>
+          <div class="box"><b>Air</b>Burning wires and plastics releases poisonous fumes</div>
+          <div class="box hot"><b>Human health</b>Damage to the brain, kidneys, lungs and skin</div>
+        </div>
+        <div class="key">India regulates e-waste through the E-Waste (Management) Rules, which make producers responsible for collecting their products at end of life (Extended Producer Responsibility).</div></div>
+    </div>
+  </article>
+
+  <article class="concept" id="c11">
+    <h3><span class="no">6.11</span> Health concerns related to overuse of technology</h3>
+    <p class="gist">Long hours on devices can affect the body and the mind. <b>Ergonomics</b> is the science of designing furniture, devices and workplaces so they are safe and comfortable to use.</p>
+    <div class="two">
+      <div class="dia"><h4>Body map of common problems</h4>
+        <div class="tree" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+          <div class="box"><b>Eyes</b>Eye strain, dry eyes, blurred vision</div>
+          <div class="box"><b>Neck and back</b>Pain from slouching</div>
+          <div class="box"><b>Wrists</b>Repetitive strain injury</div>
+          <div class="box"><b>Mind</b>Internet addiction, stress, poor sleep</div>
+        </div></div>
+      <div class="dia"><h4>Ergonomic tips</h4><ul>
+        <li>Keep the top of the screen at or slightly below eye level, about an arm's length away</li>
+        <li>Sit with your back supported and feet flat on the floor</li>
+        <li>Keep your wrists straight while typing</li>
+        <li>Follow the 20-20-20 rule: every 20 minutes, look at something 20 feet away for 20 seconds</li>
+        <li>Take breaks and limit screen time before bed</li></ul></div>
+    </div>
+  </article>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+<style>
+.qnav{display:flex;gap:8px;overflow-x:auto;margin-bottom:18px;padding-bottom:4px}
+.qnav button{flex:none;background:var(--panel);border:2px solid var(--line);border-radius:99px;padding:9px 16px;min-height:44px;font-weight:700}
+.qnav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qnav button small{font-weight:500;opacity:.75;margin-left:4px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.q .qt{font-weight:600;font-size:16.5px}
+.q .qn{color:var(--acc);font-weight:800;margin-right:6px}
+.ar-st{display:grid;gap:6px;margin:6px 0}
+.ar-st p{margin:0;padding:10px 12px;background:var(--soft);border-radius:10px}
+.case{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:20px}
+.case h3{font-size:22px;margin-bottom:8px}
+.case .story{background:var(--accs);border-radius:12px;padding:14px;margin-bottom:12px}
+.case .q{border:0;background:var(--soft);padding:14px}
+.case .q .opt{background:var(--panel)}
+.ow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ow input{flex:1 1 220px;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:110px;margin-top:10px;resize:vertical}
+.model{margin-top:10px;background:var(--oks);border-radius:10px;padding:12px 14px}
+.model ul{margin:4px 0 0;padding-left:20px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:12px}
+</style>
+<section class="view" id="v-questions">
+  <div class="tools">
+    <h2 style="margin:0">Revision questions</h2>
+    <button class="btn ghost" id="reset">Reset all answers</button>
+  </div>
+  <p class="lead">Answers are checked as soon as you choose. Every answer comes with an explanation, so read the feedback even when you get it right.</p>
+  <div class="qnav" id="qnav"></div>
+  <div id="qarea"></div>
+</section>
+
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- DATA ---------- */
+const STARTER=[
+ ["Riya gets an SMS: 'Your KYC is pending, click this link and enter your OTP to avoid account block.'",["Phishing","Hacking","Spam"],0,"Fake messages that pretend to be from a bank to steal OTPs or passwords are phishing."],
+ ["Aman copies three paragraphs from a blog into his project and puts his own name on it.",["Trademark violation","Plagiarism","Netiquette"],1,"Presenting someone else's words as your own without credit is plagiarism."],
+ ["A shopping site shows you ads for shoes you only looked at once, last week.",["Active digital footprint","Passive digital footprint","Cyberbullying"],1,"Your browsing was tracked (by cookies) without you choosing to share it, so it is a passive footprint."],
+ ["Students make a fake profile of a classmate and post embarrassing memes about him.",["Cyberbullying","Phishing","Data protection"],0,"Repeatedly harassing or humiliating someone online is cyberbullying."],
+ ["A company hires an expert to break into its own network to find weak spots.",["Black hat hacking","Ethical (white hat) hacking","Identity theft"],1,"Hacking with the owner's permission to improve security is ethical hacking."],
+ ["A family throws three old phones and a broken laptop into the household garbage.",["E-waste mismanagement","Software piracy","Licensing"],0,"Electronics contain toxic metals and must go to authorised recyclers, not to landfill."],
+ ["Neha types her whole email in CAPITAL LETTERS to her teacher.",["Plagiarism","Poor communication etiquette","Hacking"],1,"Writing in all capitals reads as shouting, which is poor email etiquette."],
+ ["A developer releases code that anyone can view, change and share for free.",["Proprietary software","FOSS","Freeware"],1,"Free and Open Source Software lets anyone use, study, modify and share it."]
+];
+
+const MCQ=[
+ ["The trail of data we leave behind while using the internet is called:",["Digital print","Digital footprint","Cyber trail","Data log"],1,"Everything you do online leaves a record, called your digital footprint."],
+ ["Which of these is an example of a passive digital footprint?",["Posting a photo","Sending an email","A website storing cookies on your browser","Commenting on a blog"],2,"Cookies are collected without you actively sharing anything, so they are passive."],
+ ["Typing a message entirely in capital letters is considered:",["Polite","Shouting","Formal","Encrypted"],1,"In netiquette, all caps reads as shouting."],
+ ["A person who posts provocative comments online to upset others is called a:",["Hacker","Troll","Phisher","Spammer"],1,"Trolls try to provoke people. Good netiquette is to not feed them."],
+ ["Which IPR protects a company's logo?",["Copyright","Patent","Trademark","Licence"],2,"A trademark protects brand identity, such as a logo, name or slogan."],
+ ["In India, a patent is normally granted for:",["10 years","20 years","60 years","Lifetime of the inventor"],1,"Patents last 20 years from the date of filing."],
+ ["Copyright protects the:",["Idea","Expression of an idea","Brand name","Invention"],1,"Copyright covers the way an idea is expressed (text, code, music), not the idea itself."],
+ ["Which of the following is FOSS?",["MS Office","Adobe Photoshop","LibreOffice","Windows 11"],2,"LibreOffice is free and open source. The others are proprietary."],
+ ["Under the GPL, if you modify the software and distribute it, you must:",["Charge money for it","Release it under GPL too","Keep the code secret","Remove the original author's name"],1,"GPL is copyleft: modified versions must stay under the GPL."],
+ ["Which Creative Commons condition allows only non-commercial use?",["BY","SA","NC","ND"],2,"NC stands for NonCommercial."],
+ ["A fake website that looks like your bank's login page is an example of:",["Hacking","Phishing","Cyberbullying","Plagiarism"],1,"Look-alike pages made to steal credentials are phishing."],
+ ["Ethical hackers are also known as:",["Black hat hackers","White hat hackers","Crackers","Trolls"],1,"White hats hack with permission to make systems safer."],
+ ["Malware that encrypts your files and demands payment to unlock them is called:",["Spyware","Adware","Ransomware","Trojan"],2,"Ransomware holds your data for ransom."],
+ ["The primary law dealing with cybercrime in India is the:",["Indian Copyright Act","IT Act, 2000","Patent Act","Consumer Protection Act"],1,"The Information Technology Act, 2000 is India's cyber law."],
+ ["The IT Act, 2000 was amended in the year:",["2004","2008","2012","2019"],1,"The IT (Amendment) Act 2008 added offences such as identity theft."],
+ ["Which section of the IT Act deals with identity theft?",["Section 43","Section 65","Section 66C","Section 67"],2,"Section 66C punishes misuse of someone's password or electronic signature."],
+ ["Which toxic metal is commonly found in e-waste?",["Iron","Lead","Aluminium","Sodium"],1,"Lead, mercury, cadmium and beryllium are toxic elements in e-waste."],
+ ["Donating your old but working laptop to a school is an example of:",["Reduce","Reuse","Recycle","Refuse"],1,"Using a device again as it is counts as reuse."],
+ ["The science of designing a workplace so it is safe and comfortable to use is:",["Economics","Ergonomics","Ecology","Ethics"],1,"Ergonomics reduces strain and injury."],
+ ["The 20-20-20 rule helps prevent:",["Back pain","Eye strain","Hearing loss","Internet addiction"],1,"Every 20 minutes, look 20 feet away for 20 seconds to rest your eyes."]
+];
+
+const ARO=["Both A and R are true, and R is the correct explanation of A","Both A and R are true, but R is not the correct explanation of A","A is true, but R is false","A is false, but R is true"];
+const AR=[
+ ["Deleting a social media post does not completely remove a person's digital footprint.","Copies of data may remain on servers, in backups or in screenshots taken by others.",0,"R explains why deleted data can still exist."],
+ ["Plagiarism is considered a violation of Intellectual Property Rights.","Plagiarism means presenting someone else's work as one's own without giving credit.",0,"Taking credit for another's creation violates their intellectual property, so R explains A."],
+ ["Copyright protects ideas.","Copyright is granted automatically as soon as an original work is created.",3,"Copyright protects the expression of ideas, not ideas themselves, so A is false. R is true."],
+ ["The source code of open source software is freely available.","All open source software is always free of cost.",2,"Open source means open code. It may still be sold or come with paid support, so R is false."],
+ ["E-waste should not be dumped in landfills.","E-waste contains toxic substances like lead and mercury that can seep into soil and groundwater.",0,"The toxic content is exactly why landfill dumping is harmful."],
+ ["Ethical hacking is legal.","Ethical hackers find security weaknesses with the permission of the system owner.",0,"Permission is what makes ethical hacking legal."],
+ ["Using a strong password helps protect personal data.","HTTPS websites encrypt data sent between the browser and the server.",1,"Both statements are true, but HTTPS encryption does not explain why strong passwords help."],
+ ["Section 66A of the IT Act is used today to punish offensive social media posts.","The Supreme Court of India struck down Section 66A in 2015.",3,"Section 66A no longer exists, so A is false. R is true."],
+ ["Using a screen for long hours can cause dry, strained eyes.","People blink less often while staring at a screen.",0,"Reduced blinking dries the eyes, which explains A."],
+ ["The GPL is a copyleft licence.","The Apache licence allows modified code to be released under different terms.",1,"Both are true facts about licences, but the Apache statement does not explain why the GPL is copyleft."]
+];
+
+const CASES=[
+ {t:"Case 1: The urgent email",s:"Kavya receives an email that appears to come from her bank: \"Dear customer, your account will be suspended in 24 hours. Click here to verify.\" The link opens a page that looks exactly like the bank's site, but the address is <b>secure-bank-verify.xyz</b>. She enters her user ID, password and the OTP she receives. The next morning, ₹40,000 has been withdrawn from her account.",
+  q:[["Which cybercrime has Kavya fallen victim to?",["Hacking","Phishing","Cyberbullying","Plagiarism"],1,"A fake email and a look-alike website were used to trick her into giving her credentials."],
+     ["Which clue should have warned her?",["The bank's logo","The unusual website address","The colour of the page","The time the email arrived"],1,"Genuine bank sites use the bank's own domain. A strange domain like .xyz is a red flag."],
+     ["Under which Indian law can this crime be reported?",["Copyright Act 1957","IT Act 2000","Patent Act 1970","Trademark Act 1999"],1,"The IT Act deals with cyber fraud, identity theft and cheating by impersonation (Sections 66C and 66D)."],
+     ["What should Kavya do first?",["Reply to the email angrily","Inform the bank immediately and report it to the cyber crime cell","Delete all her emails","Post about it on social media"],1,"Quick reporting can freeze the account and help trace the money."]]},
+ {t:"Case 2: The project deadline",s:"Arjun has a project due tomorrow. He copies four paragraphs from a blog without mentioning it, and downloads a photo marked <b>CC BY-NC-SA</b>. His friend suggests that they print the project as a booklet and sell copies at the school fair.",
+  q:[["Copying the paragraphs without mentioning the source is:",["Fair use","Plagiarism","Licensing","Netiquette"],1,"Using someone's words without credit is plagiarism."],
+     ["To use the CC BY-NC-SA photo in his school project, Arjun must:",["Pay the photographer","Credit the creator and share any edited version under the same licence","Get it patented","Nothing, since it is on the internet"],1,"BY means give credit, and SA means share any changes under the same licence."],
+     ["Selling the booklet at the fair with that photo would break which condition?",["BY","SA","NC","ND"],2,"NC means non-commercial, so selling is not allowed."],
+     ["The best way for Arjun to avoid plagiarism is to:",["Change a few words","Rewrite in his own words and cite the source","Use a different font","Copy from a different website"],1,"Paraphrase properly and always cite the source."]]},
+ {t:"Case 3: The computer lab upgrade",s:"A school is replacing 40 old desktop computers, including some old CRT monitors. The caretaker plans to dump them behind the school. A student group suggests a better plan: give 15 working machines to a community centre and send the rest to an authorised recycler.",
+  q:[["Discarded computers and monitors are called:",["Bio-waste","E-waste","Solid waste","Data waste"],1,"Discarded electronics are e-waste."],
+     ["Giving the 15 working machines to a community centre is an example of:",["Reduce","Reuse","Recycle","Refuse"],1,"The devices are used again as they are."],
+     ["Old CRT monitors are especially dangerous because they contain a lot of:",["Lead","Calcium","Copper","Zinc"],0,"CRT glass contains a large amount of lead."],
+     ["Why is dumping them behind the school harmful?",["They take up space only","Toxic metals can leak into soil and water","They attract birds","It is not harmful"],1,"Leached toxins damage the environment and people's health."]]},
+ {t:"Case 4: The group chat",s:"Kabir, a Class 12 student, is added to a group chat where some classmates share edited photos of him and post mocking comments every day. Someone also creates a fake account using his name and photo.",
+  q:[["What Kabir is facing is mainly:",["Cyberbullying","Phishing","Plagiarism","Hacking"],0,"Repeated online harassment and humiliation is cyberbullying."],
+     ["The fake account in his name is an example of:",["Ethical hacking","Identity theft or impersonation","Licensing","Spam"],1,"Pretending to be someone else using their name and photo is impersonation."],
+     ["What is the best first step for Kabir?",["Reply with insults","Take screenshots as evidence and tell a trusted adult","Delete his phone","Ignore it forever"],1,"Saving evidence and getting support are the right first steps. Then report the account."],
+     ["Which netiquette principle are the classmates breaking?",["Be precise","Be respectful","Be secure","Be credible"],1,"They are not respecting another person's dignity and privacy."]]}
+];
+
+const OW=[
+ ["The trail of data a person leaves online.",["digital footprint","digital footprints","footprint"]],
+ ["Small text files that websites store on your browser to remember you.",["cookies","cookie"]],
+ ["Legal protection for a brand's name or logo.",["trademark","trade mark"]],
+ ["Exclusive right granted for a new invention.",["patent"]],
+ ["Licence family to which GPL belongs: the rule that changes must stay free.",["copyleft"]],
+ ["Unsolicited bulk emails sent to many users.",["spam","spam emails","spam mail"]],
+ ["Repeated harassment of a person using digital platforms.",["cyberbullying","cyber bullying","cyber-bullying"]],
+ ["A hacker who breaks into systems with the owner's permission.",["white hat","white hat hacker","ethical hacker","white-hat","white-hat hacker"]],
+ ["Stealing someone's personal details in order to pretend to be them.",["identity theft"]],
+ ["Malware that locks your data and demands money.",["ransomware"]],
+ ["The Indian law that deals with cybercrime.",["it act","it act 2000","information technology act","information technology act 2000","it act, 2000","information technology act, 2000"]],
+ ["Discarded electronic devices.",["e-waste","ewaste","e waste","electronic waste"]],
+ ["The science of designing comfortable, safe workplaces.",["ergonomics"]],
+ ["The phone-call version of phishing.",["vishing"]],
+ ["Presenting someone else's work as your own.",["plagiarism"]]
+];
+
+const CT=[
+ ["Your school plans to monitor every website students visit on the school Wi-Fi and store the records for a year. Is this a fair safety measure or a violation of privacy? Argue both sides and give your conclusion.",["Safety side: protects students from harmful sites and cyberbullying, and the school is responsible for its network","Privacy side: collects a passive digital footprint without clear consent, and stored data could leak or be misused","A balanced answer might suggest blocking harmful categories, telling students clearly what is monitored, keeping records for a short time and restricting who can see them","Link your answer to data protection, digital footprints and the IT Act (66E, violation of privacy)"]],
+ ["A classmate says: \"If something is on the internet, it's free to use.\" Explain why this is wrong, using IPR and licensing terms.",["Copyright applies automatically, so most online content is protected even without a © symbol","Use is allowed only if the licence permits it (CC, public domain) or the owner gives permission","Even with permission, give credit to avoid plagiarism","Examples: a CC BY-NC image can't be used on a product you sell, while a public-domain image can be used freely"]],
+ ["Design a five-point plan to manage e-waste in your own home for the next year.",["Keep a list of devices and repair before replacing (reduce)","Pass working devices to family members or donate them (reuse)","Collect batteries, cables and dead devices in one box","Hand them only to authorised recyclers or manufacturer take-back schemes (recycle, EPR)","Wipe personal data from devices before giving them away (data protection)"]],
+ ["Should social media platforms make every user verify their real identity to reduce cyberbullying? Weigh the benefits against the risks.",["Benefits: bullies can be traced, there are fewer fake profiles, and users may act more responsibly","Risks: a large store of ID data becomes a target for hackers, and people may lose anonymity that keeps them safe or lets them speak freely","Alternatives: better reporting tools, moderation, education and blocking features","A strong answer reaches a reasoned conclusion that considers both safety and privacy"]],
+ ["Is submitting an essay written by an AI tool, without saying so, plagiarism? Explain using what you know about plagiarism and academic honesty.",["Plagiarism means presenting work you did not create as your own, and that applies here even if no single human author is copied","It hides how the work was really produced and is unfair to classmates","Honest options include disclosing AI help, using it only to brainstorm, and writing and citing in your own words","Follow your school's policy, and verify facts, because AI can make mistakes"]],
+ ["Many apps are 'free'. How do they make money from your digital footprint, and what should a smart user do about it?",["Apps collect data such as location, interests and contacts to show targeted ads or share with partners","'If you are not paying, you may be the product'","Smart users check app permissions, read privacy settings, limit location access and clear cookies","Remember that active and passive footprints both build a profile of you"]]
+];
+
+const QTYPES=[["mcq","MCQ",MCQ.length],["ar","Assertion & reason",AR.length],["case","Case studies",CASES.length],["ow","One word",OW.length],["ct","Critical thinking",CT.length]];
+
+/* ---------- STATE ---------- */
+let S={tab:'starter',qt:'mcq',a:{},t:{},r:{}};
+const save=()=>{try{localStorage.setItem('si12',JSON.stringify(S))}catch(e){}};
+const norm=s=>String(s||'').toLowerCase().replace(/[.,]/g,' ').replace(/\s+/g,' ').trim();
+
+/* ---------- RENDER ---------- */
+function mcqHTML(id,n,text,opts,ans,exp,pre=''){
+  const pick=S.a[id];const done=pick!==undefined;
+  return `<div class="q">${pre}<div class="qt">${n?`<span class="qn">Q${n}.</span>`:''}${text}</div><div class="opts">${opts.map((o,i)=>{
+    let c='';if(done){if(i===ans)c='ok';else if(i===pick)c='no'}
+    return `<button class="opt ${c}" data-q="${id}" data-i="${i}" ${done?'disabled':''}>${String.fromCharCode(97+i)}) ${esc(o)}</button>`}).join('')}</div>${done?`<div class="fb">${pick===ans?'<b class="y">Correct.</b>':'<b class="n">Not quite.</b> Answer: '+String.fromCharCode(97+ans)+'.'} ${exp}</div>`:''}</div>`;
+}
+function renderStarter(){
+  $('starter').innerHTML=STARTER.map((s,k)=>{const id='s'+k,p=S.a[id],d=p!==undefined;
+    return `<div class="card"><span class="chip">Situation ${k+1}</span><p class="sc-q">${esc(s[0])}</p><div class="opts">${s[1].map((o,i)=>`<button class="opt ${d?(i===s[2]?'ok':i===p?'no':''):''}" data-q="${id}" data-i="${i}" ${d?'disabled':''}>${esc(o)}</button>`).join('')}</div>${d?`<div class="fb">${p===s[2]?'<b class="y">Yes.</b>':'<b class="n">Not this time.</b>'} ${esc(s[3])}</div>`:''}</div>`}).join('');
+  const n=STARTER.filter((_,k)=>S.a['s'+k]!==undefined).length;
+  $('stp').textContent=`${n} of ${STARTER.length} answered · ${STARTER.filter((s,k)=>S.a['s'+k]===s[2]).length} correct`;
+  $('stb').style.width=(n/STARTER.length*100)+'%';
+}
+function renderQ(){
+  $('qnav').innerHTML=QTYPES.map(([k,l,c])=>`<button data-qt="${k}" aria-pressed="${S.qt===k}">${l}<small>${c}</small></button>`).join('');
+  let h='';
+  if(S.qt==='mcq')h=MCQ.map((q,i)=>mcqHTML('m'+i,i+1,esc(q[0]),q[1],q[2],esc(q[3]))).join('');
+  if(S.qt==='ar')h=`<div class="q" style="background:var(--soft)"><b>Options for every question:</b><ol type="a" style="margin:6px 0 0">${ARO.map(o=>`<li>${o}</li>`).join('')}</ol></div>`+AR.map((q,i)=>mcqHTML('a'+i,i+1,'Choose the correct option.',ARO.map((_,j)=>['Both true, R explains A','Both true, R does not explain A','A true, R false','A false, R true'][j]),q[2],esc(q[3]),`<div class="ar-st"><p><b>Assertion (A):</b> ${esc(q[0])}</p><p><b>Reason (R):</b> ${esc(q[1])}</p></div>`)).join('');
+  if(S.qt==='case')h=CASES.map((c,ci)=>`<div class="case"><h3>${esc(c.t)}</h3><div class="story">${c.s}</div>${c.q.map((q,i)=>mcqHTML('c'+ci+'_'+i,i+1,esc(q[0]),q[1],q[2],esc(q[3]))).join('')}</div>`).join('');
+  if(S.qt==='ow')h=OW.map((q,i)=>{const id='o'+i,r=S.a[id];
+    return `<div class="q"><div class="qt"><span class="qn">Q${i+1}.</span>${esc(q[0])}</div><div class="ow"><input id="in-${id}" data-ow="${id}" value="${esc(S.t[id]||'')}" placeholder="Type your answer" autocomplete="off" aria-label="Answer to question ${i+1}" ${r!==undefined?'disabled':''}><button class="btn" data-chk="${id}" ${r!==undefined?'disabled':''}>Check</button>${r===undefined?`<button class="btn ghost" data-show="${id}">Show</button>`:''}</div>${r!==undefined?`<div class="fb">${r===true?'<b class="y">Correct.</b>':'<b class="n">'+(r==='shown'?'Answer:':'Not quite. Answer:')+'</b>'} <b>${esc(q[1][0].replace(/\b\w/g,c=>c.toUpperCase()))}</b></div>`:''}</div>`}).join('');
+  if(S.qt==='ct')h=`<p style="color:var(--mut);margin-top:0">These have no single right answer. Write your thoughts first, then compare them with the model points. You can use these for class discussion or for 3–5 mark answers.</p>`+CT.map((q,i)=>{const id='t'+i;
+    return `<div class="q"><div class="qt"><span class="qn">Q${i+1}.</span>${esc(q[0])}</div><textarea id="ta-${id}" data-ct="${id}" placeholder="Write your answer here…" aria-label="Your answer to question ${i+1}">${esc(S.t[id]||'')}</textarea><div style="margin-top:10px"><button class="btn ${S.r[id]?'ghost':''}" data-model="${id}">${S.r[id]?'Hide model points':'Show model points'}</button></div>${S.r[id]?`<div class="model"><b>Points a strong answer includes:</b><ul>${q[1].map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`:''}</div>`}).join('');
+  $('qarea').innerHTML=h;
+}
+function score(){
+  const items=[...MCQ.map((q,i)=>['m'+i,q[2]]),...AR.map((q,i)=>['a'+i,q[2]]),...CASES.flatMap((c,ci)=>c.q.map((q,i)=>['c'+ci+'_'+i,q[2]])),...OW.map((q,i)=>['o'+i,true])];
+  const ok=items.filter(([id,a])=>S.a[id]===a).length;
+  const tried=items.filter(([id])=>S.a[id]!==undefined).length;
+  $('sc').textContent=`${ok} / ${items.length}`;
+  $('scb').style.width=(ok/items.length*100)+'%';
+  $('sc').parentNode.title=`${tried} attempted`;
+}
+function setTab(t,push){
+  S.tab=t;
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  document.querySelectorAll('section.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));
+  if(push&&location.hash!=='#'+t)history.replaceState(null,'','#'+t);
+}
+function all(){renderStarter();renderQ();score();setTab(S.tab);save();window.claude?.hot?.snapshot?.(()=>S)}
+
+/* ---------- MIND MAP ---------- */
+const MM=[["Digital footprints","active · passive","c2"],["Netiquette","net · comm · social","c3"],["Data protection","privacy · encryption","c4"],["IPR","© · patent · ™","c5"],["Plagiarism","cite · quote","c6"],["Licensing","GPL · Apache · CC","c7"],["Cybercrime","phishing · hacking","c8"],["IT Act 2000","2008 amendment","c9"],["E-waste","reduce · reuse · recycle","c10"],["Health","ergonomics · eyes","c11"]];
+function drawMM(){
+  const cx=450,cy=260,rx=320,ry=195;let s='';
+  const pos=MM.map((m,i)=>{const a=-Math.PI/2+i*2*Math.PI/MM.length;return[cx+rx*Math.cos(a),cy+ry*Math.sin(a)]});
+  pos.forEach(([x,y])=>s+=`<path d="M${cx} ${cy} Q ${(cx+x)/2} ${cy} ${x} ${y}" stroke="#e0115f" stroke-width="3" fill="none" opacity=".7"/>`);
+  s+=`<ellipse cx="${cx}" cy="${cy}" rx="118" ry="50" fill="#0b1f4b"/><text x="${cx}" y="${cy-4}" text-anchor="middle" fill="#fff" font-family="Red Hat Display" font-weight="800" font-size="24">Societal</text><text x="${cx}" y="${cy+22}" text-anchor="middle" fill="#fff" font-family="Red Hat Display" font-weight="800" font-size="24">Impacts</text>`;
+  MM.forEach((m,i)=>{const[x,y]=pos[i];
+    s+=`<g class="n" tabindex="0" role="link" data-go="${m[2]}" aria-label="${m[0]}"><rect x="${x-82}" y="${y-28}" width="164" height="56" rx="14" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/><text x="${x}" y="${y-4}" text-anchor="middle" font-weight="700" font-size="16" fill="var(--ink)">${m[0]}</text><text x="${x}" y="${y+16}" text-anchor="middle" font-size="12.5" fill="var(--mut)">${m[1]}</text></g>`});
+  $('mm').innerHTML=s;
+  $('jump').innerHTML=[["6.1 Intro","c1"],...MM.map((m,i)=>[`6.${i+2} ${m[0]}`,m[2]])].map(([l,h])=>`<a href="#${h}" data-go="${h}">${esc(l)}</a>`).join('');
+}
+
+/* ---------- EVENTS ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-go]');if(!b)return;
+  if(b.dataset.tab){setTab(b.dataset.tab,true);save();window.scrollTo({top:0})}
+  else if(b.dataset.go){e.preventDefault();document.getElementById(b.dataset.go)?.scrollIntoView({behavior:'smooth'})}
+  else if(b.dataset.q){S.a[b.dataset.q]=+b.dataset.i;all()}
+  else if(b.dataset.qt){S.qt=b.dataset.qt;all()}
+  else if(b.dataset.chk){const id=b.dataset.chk,i=+id.slice(1),v=norm($('in-'+id).value);if(!v)return;S.t[id]=$('in-'+id).value;S.a[id]=OW[i][1].some(x=>norm(x)===v)?true:false;all()}
+  else if(b.dataset.show){S.a[b.dataset.show]='shown';all()}
+  else if(b.dataset.model){S.r[b.dataset.model]=!S.r[b.dataset.model];all()}
+  else if(b.id==='reset'){if(b.dataset.sure){S={tab:S.tab,qt:S.qt,a:Object.fromEntries(Object.entries(S.a).filter(([k])=>k[0]==='s')),t:{},r:{}};all()}else{b.dataset.sure=1;b.textContent='Tap again to confirm';setTimeout(()=>{delete b.dataset.sure;b.textContent='Reset all answers'},3000)}}
+});
+document.addEventListener('keydown',e=>{
+  const g=e.target.closest?.('g.n');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();document.getElementById(g.dataset.go)?.scrollIntoView({behavior:'smooth'})}
+  if(e.target.dataset?.ow&&e.key==='Enter')document.querySelector(`[data-chk="${e.target.dataset.ow}"]`)?.click();
+});
+document.addEventListener('input',e=>{const id=e.target.dataset.ow||e.target.dataset.ct;if(id){S.t[id]=e.target.value;save();window.claude?.hot?.snapshot?.(()=>S)}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['starter','concepts','questions'].includes(h))setTab(h)});
+
+/* ---------- BOOT ---------- */
+function start(d){
+  try{const ls=JSON.parse(localStorage.getItem('si12')||'null');if(ls)S={...S,...ls}}catch(e){}
+  if(d&&d.a)S={...S,...d};
+  const h=location.hash.slice(1);if(['starter','concepts','questions'].includes(h))S.tab=h;
+  drawMM();all();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
